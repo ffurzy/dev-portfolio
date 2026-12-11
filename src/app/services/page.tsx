@@ -3,18 +3,13 @@ import { SectionLabel } from "@/components/section-label";
 import { GhostButton } from "@/components/ghost-button";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Web Development for Hamptons Businesses",
-  description:
-    "Websites and web apps for businesses in the Hamptons and New York: built from scratch, fixed price, live in two to four weeks. Based in Sag Harbor, NY.",
-  path: "/services",
-});
+export const metadata = pageMetadata({ ...site.pages.services, path: "/services" });
 
 const packages = [
   {
-    name: "Business website",
+    name: "Small business website",
     price: "from $2,500",
-    text: "Five to eight pages for a studio, shop, restaurant or practice: your work, your story, how to reach you. Fast, easy to update, yours to keep.",
+    text: "Five to eight pages for a Hamptons studio, shop, restaurant or practice: your work, your story, how to reach you. Fast, easy to update, yours to keep.",
   },
   {
     name: "Website with a system",
@@ -27,7 +22,7 @@ const packages = [
     text: "Dashboards, admin panels, the thing your team currently runs in spreadsheets. Scoped together, then built end to end.",
   },
   {
-    name: "Care and updates",
+    name: "Website care and updates",
     price: "$150 / month",
     text: "Hosting, backups, security updates and small changes when you need them, so the site keeps working after launch.",
   },
@@ -36,15 +31,20 @@ const packages = [
 export default function ServicesPage() {
   return (
     <article className="mt-section-sm md:mt-section">
-      <SectionLabel as="h1">Services</SectionLabel>
+      <SectionLabel as="p">Services</SectionLabel>
 
-      <p className="mt-element max-w-[600px] text-subheading text-graphite">
-        Websites and web apps for businesses in the Hamptons and New York. Built from
-        scratch, at a fixed price agreed before work starts.
-      </p>
+      <div className="mt-element max-w-[600px] space-y-element text-subheading">
+        <h1 className="text-ink">
+          Web design and development for businesses in the Hamptons and New York.
+        </h1>
+        <p className="text-graphite">
+          Custom websites and web apps, built from scratch in Sag Harbor at a fixed price
+          agreed before work starts.
+        </p>
+      </div>
 
       <section className="mt-section-sm md:mt-section">
-        <SectionLabel>What I build</SectionLabel>
+        <SectionLabel>Websites and web apps I build</SectionLabel>
         <dl className="mt-element grid max-w-[720px] grid-cols-1 gap-y-[30px] sm:grid-cols-[200px_1fr] sm:gap-x-[40px]">
           {packages.map((item) => (
             <div key={item.name} className="contents">
@@ -59,11 +59,15 @@ export default function ServicesPage() {
       </section>
 
       <section className="mt-section-sm md:mt-section">
-        <SectionLabel>How it works</SectionLabel>
+        <SectionLabel>How a website project works</SectionLabel>
         <p className="mt-element max-w-[600px] text-body text-graphite">
           Just send me a message about what you need. A few lines is enough, and I usually
           reply the same day. Most sites take two to four weeks. I&apos;m in Sag Harbor,
           so if you&apos;re local, we can also meet in person.
+        </p>
+        <p className="mt-element max-w-[600px] text-body text-graphite">
+          I work with businesses in Sag Harbor, East Hampton, Southampton and across Long
+          Island, and remotely anywhere in New York.
         </p>
         <div className="mt-[30px] flex flex-wrap items-baseline gap-element">
           <GhostButton href="/contact">Get in touch</GhostButton>

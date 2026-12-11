@@ -51,6 +51,24 @@ describe("site", () => {
     expect(site.location.areaServed.length).toBeGreaterThan(0);
   });
 
+  // Search results cut titles near 60 characters and descriptions near 155.
+  it("keeps page titles and descriptions inside search snippet limits", () => {
+    const titles = [
+      site.title,
+      ...Object.values(site.pages).map((page) =>
+        page.absoluteTitle ? page.title : `${page.title} — ${site.name}`,
+      ),
+    ];
+    for (const title of titles) expect(title.length, title).toBeLessThanOrEqual(60);
+
+    const descriptions = [
+      site.description,
+      ...Object.values(site.pages).map((p) => p.description),
+    ];
+    for (const text of descriptions) expect(text.length, text).toBeLessThanOrEqual(155);
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+
   it("has usable contact links", () => {
     expect(site.links.email).toMatch(/^mailto:[^@\s]+@[^@\s]+$/);
     for (const href of [site.links.github, site.links.linkedin]) {

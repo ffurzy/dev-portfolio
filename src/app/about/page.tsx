@@ -3,18 +3,15 @@ import { SectionLabel } from "@/components/section-label";
 import { GhostButton } from "@/components/ghost-button";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "About",
-  description: site.description,
-  path: "/about",
-});
+export const metadata = pageMetadata({ ...site.pages.about, path: "/about" });
 
 export default function AboutPage() {
   return (
     <article className="mt-section-sm md:mt-section">
-      <SectionLabel as="h1">About</SectionLabel>
+      <SectionLabel as="p">About</SectionLabel>
 
       <div className="mt-element max-w-[600px] space-y-element text-subheading text-graphite">
+        <h1 className="text-ink">{site.aboutLead}</h1>
         {site.about.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

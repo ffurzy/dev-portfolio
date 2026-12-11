@@ -3,22 +3,20 @@ import { SectionLabel } from "@/components/section-label";
 import { ContactForm } from "@/components/contact-form";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Contact",
-  description: "Tell me about your project and I'll reply within a day.",
-  path: "/contact",
-});
+export const metadata = pageMetadata({ ...site.pages.contact, path: "/contact" });
 
 export default function ContactPage() {
   const email = site.links.email?.replace(/^mailto:/, "");
   return (
     <article className="mt-section-sm md:mt-section">
-      <SectionLabel as="h1">Contact</SectionLabel>
+      <SectionLabel as="p">Contact</SectionLabel>
 
-      <p className="mt-element max-w-[600px] text-subheading text-graphite">
-        Need a website, an app, or not sure yet what you need? Write a few lines and
-        I&apos;ll reply within a day.
-      </p>
+      <div className="mt-element max-w-[600px] space-y-element text-subheading">
+        <h1 className="text-ink">Get a website or web app built in the Hamptons.</h1>
+        <p className="text-graphite">
+          Write a few lines about what you need and I&apos;ll reply within a day.
+        </p>
+      </div>
 
       <div className="mt-[55px] max-w-[600px]">
         <ContactForm />

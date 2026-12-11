@@ -24,7 +24,7 @@ export function StructuredData() {
         "@id": `${site.url}/#person`,
         name: site.name,
         url: site.url,
-        jobTitle: "Full-Stack Developer",
+        jobTitle: "Web Designer and Developer",
         email,
         image,
         address,
@@ -43,6 +43,7 @@ export function StructuredData() {
         address,
         areaServed: site.location.areaServed.map((name) => ({ "@type": "Place", name })),
         serviceType: [
+          "Web design",
           "Web development",
           "Web application development",
           "iOS app development",
