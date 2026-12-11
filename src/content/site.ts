@@ -62,7 +62,7 @@ export const site: SiteContent = {
   heroLead:
     "Dmitrii Musikhin is a web designer and developer in Sag Harbor, NY, building websites and apps for businesses across the Hamptons and New York.",
   heroRest:
-    "Custom-built with TypeScript, React and Node.js, from the database to the interface, since 2023.",
+    "Custom-built with TypeScript, React and Node.js, from the database to the interface.",
   aboutLead:
     "Hi, I'm Dmitrii, a web developer in Sag Harbor, NY, freelancing since 2023.",
   about: [
