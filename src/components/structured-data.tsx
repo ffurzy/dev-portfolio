@@ -43,7 +43,6 @@ export function StructuredData() {
         founder: { "@id": `${site.url}/#person` },
         email,
         telephone: site.phone,
-        openingHours: site.hours,
         address,
         areaServed: site.location.areaServed.map((name) => ({ "@type": "Place", name })),
         serviceType: [
