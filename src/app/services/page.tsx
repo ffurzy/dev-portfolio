@@ -1,34 +1,15 @@
+import Link from "next/link";
 import { site } from "@/content/site";
+import { packages } from "@/content/services";
+import { getGuides } from "@/lib/guides";
 import { SectionLabel } from "@/components/section-label";
 import { GhostButton } from "@/components/ghost-button";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({ ...site.pages.services, path: "/services" });
 
-const packages = [
-  {
-    name: "Small business website",
-    price: "from $2,500",
-    text: "Five to eight pages for a Hamptons studio, shop, restaurant or practice: your work, your story, how to reach you. Fast, easy to update, yours to keep.",
-  },
-  {
-    name: "Website with a system",
-    price: "quoted per project",
-    text: "Booking, a catalogue, client log-in or a members area. A real backend behind a quiet interface, built to grow with the business.",
-  },
-  {
-    name: "Web app or internal tool",
-    price: "quoted per project",
-    text: "Dashboards, admin panels, the thing your team currently runs in spreadsheets. Scoped together, then built end to end.",
-  },
-  {
-    name: "Website care and updates",
-    price: "$150 / month",
-    text: "Hosting, backups, security updates and small changes when you need them, so the site keeps working after launch.",
-  },
-];
-
 export default function ServicesPage() {
+  const guides = getGuides();
   return (
     <article className="mt-section-sm md:mt-section">
       <SectionLabel as="p">Services</SectionLabel>
@@ -77,6 +58,17 @@ export default function ServicesPage() {
             </a>
           )}
         </div>
+      </section>
+
+      <section className="mt-section-sm md:mt-section">
+        <SectionLabel>Website guides</SectionLabel>
+        <ul className="mt-element max-w-[720px] space-y-[10px] text-body text-ink">
+          {guides.map((guide) => (
+            <li key={guide.slug}>
+              <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </article>
   );

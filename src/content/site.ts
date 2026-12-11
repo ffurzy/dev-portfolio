@@ -36,6 +36,10 @@ export type SiteContent = {
     linkedin?: string;
     email?: string;
   };
+  /** Shown in the footer and structured data once set, e.g. "+1 631 555 0100". */
+  phone?: string;
+  /** Opening hours for structured data, e.g. ["Mo-Fr 09:00-18:00"]. */
+  hours?: string[];
 };
 
 // Add linkedin when there is a profile to show; empty hides the button.

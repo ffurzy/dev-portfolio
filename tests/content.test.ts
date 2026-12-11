@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { guides } from "../src/content/guides";
 import { projects } from "../src/content/projects";
 import { site } from "../src/content/site";
 
@@ -44,6 +45,45 @@ describe("projects", () => {
     for (const p of projects) {
       for (const href of Object.values(p.links)) {
         expect(href, p.slug).toMatch(/^https:\/\//);
+      }
+    }
+  });
+});
+
+describe("guides", () => {
+  it("have unique, url-safe slugs", () => {
+    const slugs = guides.map((g) => g.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const slug of slugs) expect(slug).toMatch(slugPattern);
+  });
+
+  it("keep titles and summaries inside search snippet limits", () => {
+    for (const g of guides) {
+      expect(g.metaTitle.length, g.slug).toBeLessThanOrEqual(60);
+      expect(g.summary.length, g.slug).toBeLessThanOrEqual(155);
+      expect(g.published, g.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(g.updated >= g.published, g.slug).toBe(true);
+    }
+  });
+
+  it("link only to pages that exist", () => {
+    const routes = new Set([
+      "/services",
+      "/contact",
+      "/guides",
+      ...guides.map((g) => `/guides/${g.slug}`),
+    ]);
+    for (const g of guides) {
+      expect(g.sections.length, g.slug).toBeGreaterThan(0);
+      for (const section of g.sections) {
+        for (const block of section.blocks) {
+          if (block.type === "text" && block.more) {
+            expect(routes.has(block.more.href), `${g.slug}: ${block.more.href}`).toBe(
+              true,
+            );
+            expect(block.more.href, g.slug).not.toBe(`/guides/${g.slug}`);
+          }
+        }
       }
     }
   });

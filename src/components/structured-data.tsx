@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { JsonLd } from "@/components/json-ld";
 
 // JSON-LD for search engines: who this is, where, and what area is served.
 // Person + ProfessionalService is the pair Google reads for a one-person local service.
@@ -40,6 +41,9 @@ export function StructuredData() {
         image,
         logo,
         founder: { "@id": `${site.url}/#person` },
+        email,
+        telephone: site.phone,
+        openingHours: site.hours,
         address,
         areaServed: site.location.areaServed.map((name) => ({ "@type": "Place", name })),
         serviceType: [
@@ -53,10 +57,5 @@ export function StructuredData() {
     ],
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
-    />
-  );
+  return <JsonLd data={graph} />;
 }
