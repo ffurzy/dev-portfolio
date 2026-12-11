@@ -63,8 +63,7 @@ export const site: SiteContent = {
     "Dmitrii Musikhin is a web designer and developer in Sag Harbor, NY, building websites and apps for businesses across the Hamptons and New York.",
   heroRest:
     "Custom-built with TypeScript, React and Node.js, from the database to the interface.",
-  aboutLead:
-    "Hi, I'm Dmitrii, a web developer in Sag Harbor, NY, freelancing since 2023.",
+  aboutLead: "Hi, I'm Dmitrii, a web developer in Sag Harbor, NY.",
   about: [
     "I build websites, web apps and mobile apps end to end with TypeScript, React and Node.js, and recently finished Yandex Practicum's 20-month full-stack programme, Python included.",
     "I work with businesses across the Hamptons and New York, in person or remotely.",
@@ -79,7 +78,7 @@ export const site: SiteContent = {
       title: "About Dmitrii Musikhin — Web Developer in Sag Harbor, NY",
       absoluteTitle: true,
       description:
-        "Dmitrii Musikhin is a freelance web developer in Sag Harbor, NY, building websites and apps for Hamptons businesses since 2023, in person or remotely.",
+        "Dmitrii Musikhin is a freelance web developer in Sag Harbor, NY, building websites and apps for Hamptons businesses, in person or remotely.",
     },
     contact: {
       title: "Hire a Web Developer in the Hamptons",
