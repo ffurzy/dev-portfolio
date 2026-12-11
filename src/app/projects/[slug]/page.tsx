@@ -18,10 +18,11 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return {};
   return pageMetadata({
-    title: project.title,
+    title: project.seoTitle,
+    absoluteTitle: true,
     description: project.summary,
     path: `/projects/${project.slug}`,
-    images: [project.cover],
+    images: [project.cover.src],
   });
 }
 
@@ -53,14 +54,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </div>
 
       <div className="mt-section-sm grid gap-element md:mt-section">
-        {project.images.map((src, index) => (
+        {project.images.map((image, index) => (
           <div
-            key={src + index}
+            key={image.src}
             className="relative aspect-[16/10] overflow-hidden rounded-md bg-mist shadow-warm"
           >
             <Image
-              src={src}
-              alt={`${project.title}, screen ${index + 1}`}
+              src={image.src}
+              alt={image.alt}
               fill
               sizes="100vw"
               priority={index === 0}

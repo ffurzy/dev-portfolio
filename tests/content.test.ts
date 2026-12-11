@@ -16,9 +16,18 @@ describe("projects", () => {
 
   it("point to images that exist in public/", () => {
     for (const p of projects) {
-      for (const src of [p.cover, ...p.images]) {
+      for (const { src } of [p.cover, ...p.images]) {
         expect(existsSync(join(publicDir, src)), `${p.slug}: ${src}`).toBe(true);
       }
+    }
+  });
+
+  it("describe every image instead of repeating the title", () => {
+    for (const p of projects) {
+      for (const { src, alt } of [p.cover, ...p.images]) {
+        expect(alt.trim().length, `${p.slug}: ${src}`).toBeGreaterThan(p.title.length);
+      }
+      expect(p.seoTitle.length, p.slug).toBeLessThanOrEqual(60);
     }
   });
 
