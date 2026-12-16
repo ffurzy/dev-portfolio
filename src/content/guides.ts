@@ -83,7 +83,7 @@ export const guides: Guide[] = [
           },
           {
             type: "text",
-            text: "My care plan covers hosting, backups, updates and small changes for $150 a month. It is optional: the code is yours to keep, and you can host it yourself or hand it to another developer.",
+            text: "I offer two monthly plans, both in the price list above. Hosting keeps the site online, backed up and secure; care adds small changes to the content. Both are optional: the code is yours to keep, and you can host it yourself or hand it to another developer.",
           },
         ],
       },
@@ -170,7 +170,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: "text",
-            text: "A builder is cheaper to start and costs a subscription every month for as long as the site is up. A custom small business website from me starts at $2,500 as a one-time fixed price, with an optional care plan at $150 a month.",
+            text: "A builder is cheaper to start and costs a subscription every month for as long as the site is up. A custom small business website from me starts at $2,500 as a one-time fixed price, with optional hosting from $50 a month.",
             more: {
               href: "/guides/website-cost-hamptons",
               label: "How much does a website cost in the Hamptons?",

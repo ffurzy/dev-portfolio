@@ -23,8 +23,13 @@ export const packages: ServicePackage[] = [
     text: "Dashboards, admin panels, the thing your team currently runs in spreadsheets. Scoped together, then built end to end.",
   },
   {
+    name: "Website hosting",
+    price: "$50 / month",
+    text: "Hosting, backups, security updates and fixing anything that breaks, so the site keeps working after launch. Content changes are not included.",
+  },
+  {
     name: "Website care and updates",
-    price: "$150 / month",
-    text: "Hosting, backups, security updates and small changes when you need them, so the site keeps working after launch.",
+    price: "$200 / month",
+    text: "Everything in hosting, plus up to two hours of small changes a month: opening hours, prices, photos, text.",
   },
 ];
